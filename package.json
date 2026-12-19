@@ -1,0 +1,9 @@
+{
+  "name": "qashshak",
+  "version": "1.0.0",
+  "private": true,
+  "description": "قشّك — منصة بيع وشراء قش الأرز",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

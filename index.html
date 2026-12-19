@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قشّك — سوق قش الأرز</title>
+<meta name="theme-color" content="#0f5132">
+<style>
+:root{--green:#0f5132;--green2:#14663f;--amber:#f2c14e;--ink:#12211a;--muted:#5d6f64;--line:#dfe8e1;--bg:#f6f8f5;--card:#fff;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Noto Kufi Arabic","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;padding-bottom:82px}
+header.top{background:linear-gradient(160deg,var(--green),#0b3f27);color:#fff;padding:16px;border-radius:0 0 20px 20px;display:flex;align-items:center;gap:10px}
+header.top .logo{width:40px;height:40px;border-radius:11px;background:var(--amber);display:grid;place-items:center;flex:0 0 auto}
+header.top h1{font-size:20px;margin:0}
+header.top .sub{font-size:11.5px;color:#cfe3d6;margin:0}
+header.top .who{margin-inline-start:auto;font-size:11.5px;text-align:left}
+header.top .who b{display:block;font-size:12.5px}
+main{max-width:960px;margin:0 auto;padding:14px}
+.screen{display:none}.screen.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,40,28,.05),0 8px 22px rgba(16,40,28,.05)}
+h2{font-size:16px;margin:0 0 8px}
+h3{font-size:14px;margin:12px 0 6px;color:var(--green)}
+.muted{color:var(--muted);font-size:12.5px}
+label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 3px rgba(20,102,63,.12)}
+.field{margin-bottom:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:12px 14px;border:0;border-radius:12px;font:inherit;font-weight:700;background:var(--green);color:#fff;cursor:pointer}
+.btn.alt{background:var(--amber);color:#3d2c00}
+.btn.ghost{background:#fff;color:var(--green);border:1.5px solid var(--line)}
+.btn.sm{width:auto;padding:8px 12px;font-size:12.5px;border-radius:10px}
+.btn:active{transform:translateY(1px)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+.item .row1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.item .price{font-size:18px;font-weight:700;color:var(--green);white-space:nowrap}
+.item .price small{font-size:11px;font-weight:400;color:var(--muted)}
+.item .meta{font-size:12.5px;color:var(--muted);margin-top:3px}
+.item .note{font-size:13px;margin-top:6px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:10.5px;padding:2px 8px;border-radius:999px;background:#eef4ef;color:var(--green);border:1px solid #d6e3da;font-weight:600}
+.tag.demo{background:#fff4d6;border-color:#efdca4;color:#7a5b00}
+.tag.buy{background:#e8f0fb;border-color:#c9d9f0;color:#1d4d8f}
+.tag.sell{background:#eef7ee;border-color:#cbe3cd;color:#1d6b2c}
+.empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:13px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:40}
+nav.tabs button{flex:1;background:none;border:0;font:inherit;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;border-radius:12px}
+nav.tabs button.on{color:var(--green);font-weight:700;background:#eef4ef}
+.demo-banner{background:#fff4d6;color:#7a5b00;border-bottom:1px solid #efdca4;font-size:12.5px;font-weight:700;text-align:center;padding:9px 12px}
+.demo-banner[hidden]{display:none}
+.toast{position:fixed;bottom:96px;right:50%;transform:translateX(50%) translateY(8px);background:#12211a;color:#fff;padding:10px 15px;border-radius:11px;font-size:13px;opacity:0;transition:.22s;pointer-events:none;z-index:99;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(50%) translateY(0)}
+.stat{display:flex;gap:10px;margin-bottom:12px}
+.stat div{flex:1;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}
+.stat b{display:block;font-size:17px;color:var(--green)}
+.stat span{font-size:11px;color:var(--muted)}
+@media(min-width:900px){
+  body{display:flex;flex-direction:column;padding-bottom:0}
+  header.top{order:0;padding:22px 26px}
+  nav.tabs{order:1;position:sticky;top:0;left:auto;right:auto;border-top:0;border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(16,40,28,.07);justify-content:center;gap:6px;padding:6px 14px}
+  nav.tabs button{flex:0 1 190px;flex-direction:row;gap:8px;font-size:13.5px;padding:11px 14px;justify-content:center}
+  main{order:2;width:100%;max-width:1000px;padding:18px 20px 26px}
+  #s-market.on{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+  #s-market .filters{position:sticky;top:74px}
+  #s-my.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21V8" stroke="#0f5132" stroke-width="1.9" stroke-linecap="round"/><path d="M12 12c-2.6 0-4.4-1.7-4.4-4.2C10.2 7.8 12 9.4 12 12z" fill="#0f5132"/><path d="M12 12c2.6 0 4.4-1.7 4.4-4.2C13.8 7.8 12 9.4 12 12z" fill="#0f5132"/><path d="M12 16.6c-2.6 0-4.4-1.7-4.4-4.2 2.6 0 4.4 1.6 4.4 4.2z" fill="#0f5132"/><path d="M12 16.6c2.6 0 4.4-1.7 4.4-4.2-2.6 0-4.4 1.6-4.4 4.2z" fill="#0f5132"/></svg></div>
+  <div>
+    <h1>قشّك</h1>
+    <p class="sub">سوق بيع وشراء قش الأرز</p>
+  </div>
+  <div class="who" id="who"></div>
+</header>
+<div id="demoBanner" class="demo-banner" hidden>إنت داخل بحساب تجريبي — البيانات دي للعرض مش عقود حقيقية</div>
+
+<main>
+  <!-- السوق -->
+  <section class="screen on" id="s-market">
+    <div class="card filters">
+      <h2>السوق</h2>
+      <div class="chips" id="kindChips">
+        <button class="chip on" data-kind="">الكل</button>
+        <button class="chip" data-kind="sell">عروض بيع</button>
+        <button class="chip" data-kind="buy">طلبات شراء</button>
+      </div>
+      <div class="field"><label>المحافظة</label><select id="fGov"><option value="">كل المحافظات</option></select></div>
+      <div class="grid2">
+        <div class="field"><label>أقل سعر</label><input id="fMin" type="number" inputmode="numeric" placeholder="0"></div>
+        <div class="field"><label>أعلى سعر</label><input id="fMax" type="number" inputmode="numeric" placeholder="1000"></div>
+      </div>
+      <div class="field"><label>أقل كمية (طن)</label><input id="fQty" type="number" inputmode="decimal" placeholder="0"></div>
+      <div class="field"><label>بحث</label><input id="fQ" type="text" placeholder="قرية أو كلمة في الملاحظة"></div>
+      <button class="btn ghost" id="clearF">مسح الفلاتر</button>
+    </div>
+    <div>
+      <div class="stat" id="stats"></div>
+      <div id="list"></div>
+    </div>
+  </section>
+
+  <!-- انشر -->
+  <section class="screen" id="s-post">
+    <div class="card">
+      <h2>انشر عرض أو طلب</h2>
+      <p class="muted" style="margin-top:-4px">العرض بيظهر في السوق فورًا. البيانات اللي بتكتبها هي اللي بتظهر لغيرك.</p>
+      <div class="field">
+        <label>النوع</label>
+        <select id="pKind"><option value="sell">عرض بيع (عندي قش)</option><option value="buy">طلب شراء (محتاج قش)</option></select>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>المحافظة</label><select id="pGov"></select></div>
+        <div class="field"><label>القرية / المدينة</label><input id="pVillage" type="text" placeholder="مثال: بشبيش"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>الكمية (طن)</label><input id="pQty" type="number" inputmode="decimal" placeholder="40"></div>
+        <div class="field"><label>السعر (جنيه/طن)</label><input id="pPrice" type="number" inputmode="numeric" placeholder="400"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>تاريخ الحصاد</label><input id="pHarvest" type="date"></div>
+        <div class="field"><label>رقم التواصل</label><input id="pPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      </div>
+      <div class="field"><label>ملاحظة</label><textarea id="pNote" rows="2" placeholder="مثال: القش جاف ومكبوس، متاح من أول الأسبوع"></textarea></div>
+      <button class="btn" id="pSubmit">انشر في السوق</button>
+      <div class="muted" id="pMsg" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- حسابي -->
+  <section class="screen" id="s-my">
+    <div class="card" id="authCard">
+      <h2>حسابي</h2>
+      <div id="authBody"></div>
+    </div>
+    <div class="card">
+      <h2 id="myTitle">عروضي وطلباتي</h2>
+      <div id="myList"><div class="empty">سجّل دخول الأول عشان تشوف عروضك.</div></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button class="on" data-s="s-market">🛒 السوق</button>
+  <button data-s="s-post">➕ انشر</button>
+  <button data-s="s-my">👤 حسابي</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const GOVS = ["الغربية","الشرقية","الدقهلية","كفر الشيخ","البحيرة","دمياط","بورسعيد","الإسماعيلية","الإسكندرية","المنوفية","القليوبية","أخرى"];
+const TYPES = {farmer:"فلاح", trader:"تاجر", station:"محطة كبس/مصنع"};
+const $ = s=>document.querySelector(s);
+const api = async (p, opt={})=>{
+  const t = localStorage.getItem("qk_token");
+  const r = await fetch('/api'+p, {...opt, headers:{'content-type':'application/json', ...(t?{authorization:'Bearer '+t}:{}), ...(opt.headers||{})}});
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error || ('خطأ '+r.status));
+  return j;
+};
+const toast = m=>{ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2600); };
+const nf = n=>new Intl.NumberFormat("en-US").format(Math.round(n));
+
+/* nav */
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
+  $("#"+b.dataset.s).classList.add("on");
+  if(b.dataset.s==="s-my") loadMy();
+  window.scrollTo({top:0});
+});
+
+/* selects */
+GOVS.forEach(g=>{
+  $("#fGov").insertAdjacentHTML("beforeend", `<option>${g}</option>`);
+  $("#pGov").insertAdjacentHTML("beforeend", `<option>${g}</option>`);
+});
+$("#pGov").value = "الغربية";
+
+/* state */
+let state = {kind:"", user:null};
+
+/* session */
+async function initSession(){
+  const t = localStorage.getItem("qk_token");
+  if(t){
+    try{ const r = await api('/me'); state.user = r.user; }catch(e){ localStorage.removeItem("qk_token"); }
+  }
+  renderAuth(); renderWho();
+}
+function renderWho(){
+  const u = state.user;
+  $("#who").innerHTML = u ? `<b>${u.name}</b>${TYPES[u.type]||''} · ${u.gov}${u.demo?' · تجريبي':''}` : `<b>زائر</b><a href="#" id="goMy" style="color:#cfe3d6">سجّل دخول</a>`;
+  const g = $("#goMy"); if(g) g.onclick=(e)=>{e.preventDefault(); document.querySelector('nav.tabs button[data-s="s-my"]').click();};
+  const b = $("#demoBanner"); if(b) b.hidden = !(u && u.demo);
+}
+function renderAuth(){
+  const u = state.user;
+  if(u){
+    $("#authBody").innerHTML = `
+      <p class="muted">مسجل دخول كـ <b>${u.name}</b> (${TYPES[u.type]||''}) — ${u.gov}${u.demo?' — <span class="tag demo">حساب تجريبي</span>':''}</p>
+      <button class="btn ghost" id="logout">خروج</button>`;
+    $("#logout").onclick=()=>{ localStorage.removeItem("qk_token"); state.user=null; renderAuth(); renderWho(); $("#myList").innerHTML='<div class="empty">سجّل دخول الأول عشان تشوف عروضك.</div>'; toast("خرجت"); };
+    return;
+  }
+  $("#authBody").innerHTML = `
+    <p class="muted">سجّل بالاسم والموبايل والمحافظة — من غير باسورد. الجلسة بتفضل على جهازك.</p>
+    <div class="field"><label>الاسم</label><input id="aName" type="text" placeholder="اسمك"></div>
+    <div class="grid2">
+      <div class="field"><label>الموبايل</label><input id="aPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label>المحافظة</label><select id="aGov"></select></div>
+    </div>
+    <div class="field"><label>نوع الحساب</label><select id="aType">
+      <option value="farmer">فلاح</option><option value="trader">تاجر</option><option value="station">محطة كبس / مصنع</option></select></div>
+    <button class="btn" id="doSignup">إنشاء حساب</button>
+    <div style="height:8px"></div>
+    <button class="btn ghost" id="doLogin">عندي حساب — دخول بالموبايل</button>
+    <div style="height:8px"></div>
+    <button class="btn alt" id="doDemo">دخول كتاجر تجريبي بضغطة</button>
+    <div class="muted" style="margin-top:8px">الحساب التجريبي بيدخل على بيانات عرض جاهزة عشان تشوف لوحة التاجر من غير ما تسجّل.</div>`;
+  const g = $("#aGov"); GOVS.forEach(x=>g.insertAdjacentHTML("beforeend", `<option>${x}</option>`)); g.value = "الغربية";
+  $("#doSignup").onclick = async ()=>{
+    try{
+      const r = await api('/signup',{method:'POST',body:JSON.stringify({name:$("#aName").value, phone:$("#aPhone").value, gov:$("#aGov").value, type:$("#aType").value})});
+      localStorage.setItem("qk_token", r.token); state.user=r.user; renderAuth(); renderWho(); toast("تم إنشاء الحساب"); loadMy();
+    }catch(e){ toast(e.message); }
+  };
+  $("#doLogin").onclick = async ()=>{
+    try{
+      const r = await api('/login',{method:'POST',body:JSON.stringify({phone:$("#aPhone").value})});
+      localStorage.setItem("qk_token", r.token); state.user=r.user; renderAuth(); renderWho(); toast("دخلت"); loadMy();
+    }catch(e){ toast(e.message); }
+  };
+  $("#doDemo").onclick = async ()=>{
+    try{
+      const r = await api('/demo',{method:'POST',body:JSON.stringify({type:'trader'})});
+      localStorage.setItem("qk_token", r.token); state.user=r.user; renderAuth(); renderWho(); toast("دخلت كتاجر تجريبي"); loadMy();
+    }catch(e){ toast(e.message); }
+  };
+}
+
+/* market */
+async function loadStats(){
+  try{
+    const s = await api('/stats');
+    $("#stats").innerHTML = `
+      <div><b>${s.sell.count}</b><span>عرض بيع · ${nf(s.sell.tons)} طن</span></div>
+      <div><b>${s.buy.count}</b><span>طلب شراء · ${nf(s.buy.tons)} طن</span></div>`;
+  }catch(e){}
+}
+async function loadList(){
+  const p = new URLSearchParams();
+  if(state.kind) p.set('kind', state.kind);
+  if($("#fGov").value) p.set('gov', $("#fGov").value);
+  if($("#fMin").value) p.set('minPrice', $("#fMin").value);
+  if($("#fMax").value) p.set('maxPrice', $("#fMax").value);
+  if($("#fQty").value) p.set('minQty', $("#fQty").value);
+  if($("#fQ").value.trim()) p.set('q', $("#fQ").value.trim());
+  try{
+    const r = await api('/listings?'+p.toString());
+    $("#list").innerHTML = r.count ? r.listings.map(itemHTML).join("") : '<div class="empty">مفيش نتايج بالفلاتر دي.</div>';
+    document.querySelectorAll("[data-wa]").forEach(a=>a.onclick=()=>{
+      const l = a.dataset.wa, phone=a.dataset.phone, msg=a.dataset.msg;
+      window.open(`https://wa.me/2${phone.replace(/^0/,'')}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+  }catch(e){ $("#list").innerHTML = '<div class="empty">مش قادر أجيب العروض: '+e.message+'</div>'; }
+}
+function itemHTML(l){
+  const isSell = l.kind==='sell';
+  const msg = `السلام عليكم، شفت ${isSell?'عرض':'طلب'} قش الأرز بتاعك في تطبيق قشّك: ${l.gov} — ${l.village||''}، ${nf(l.qty)} طن بسعر ${nf(l.price)} جنيه للطن.`;
+  return `<div class="item">
+    <div class="row1">
+      <div>
+        <div style="font-weight:700">${isSell?'عرض بيع':'طلب شراء'} — ${l.gov}${l.village?' / '+l.village:''}</div>
+        <div class="meta">${nf(l.qty)} طن${l.harvest?' · حصاد '+l.harvest:''}</div>
+      </div>
+      <div class="price">${nf(l.price)}<small> جنيه/طن</small></div>
+    </div>
+    ${l.note?`<div class="note">${l.note}</div>`:''}
+    <div class="tags">
+      <span class="tag ${isSell?'sell':'buy'}">${isSell?'قش متاح':'محتاج قش'}</span>
+      ${l.demo?'<span class="tag demo">تجريبي</span>':'<span class="tag">من مستخدم</span>'}
+      ${l.owner&&l.owner.name?`<span class="tag">${l.owner.name}</span>`:''}
+    </div>
+    <div style="margin-top:10px">
+      <button class="btn sm" data-wa="1" data-phone="${l.phone}" data-msg="${msg.replace(/"/g,'&quot;')}">تواصل واتساب</button>
+    </div>
+  </div>`;
+}
+$("#kindChips").onclick = e=>{
+  const b = e.target.closest(".chip"); if(!b) return;
+  document.querySelectorAll("#kindChips .chip").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); state.kind=b.dataset.kind; loadList();
+};
+["fGov","fMin","fMax","fQty","fQ"].forEach(id=>{
+  $("#"+id).addEventListener("change", loadList);
+  if(id==="fQ") $("#"+id).addEventListener("input", ()=>{ clearTimeout(window._q); window._q=setTimeout(loadList,350); });
+});
+$("#clearF").onclick = ()=>{ ["fGov","fMin","fMax","fQty","fQ"].forEach(id=>$("#"+id).value=""); state.kind=""; document.querySelectorAll("#kindChips .chip").forEach((x,i)=>x.classList.toggle("on", i===0)); loadList(); };
+
+/* publish */
+$("#pSubmit").onclick = async ()=>{
+  if(!state.user){ toast("سجّل دخول الأول من تبويب «حسابي»"); document.querySelector('nav.tabs button[data-s="s-my"]').click(); return; }
+  try{
+    await api('/listings',{method:'POST',body:JSON.stringify({
+      kind:$("#pKind").value, gov:$("#pGov").value, village:$("#pVillage").value,
+      qty:$("#pQty").value, price:$("#pPrice").value, harvest:$("#pHarvest").value,
+      note:$("#pNote").value, phone:$("#pPhone").value || state.user.phone
+    })});
+    $("#pMsg").textContent = "اتنشر في السوق.";
+    $("#pQty").value=""; $("#pPrice").value=""; $("#pNote").value="";
+    toast("تم النشر"); loadList(); loadStats(); loadMy();
+  }catch(e){ $("#pMsg").textContent = e.message; toast(e.message); }
+};
+
+/* my */
+async function loadMy(){
+  if(!state.user){ return; }
+  $("#myTitle").textContent = state.user.type==='trader' ? "لوحة التاجر — عروضي وطلباتي" : "عروضي وطلباتي";
+  try{
+    const r = await api('/my/listings');
+    const rows = r.listings;
+    $("#myList").innerHTML = rows.length ? rows.map(l=>`
+      <div class="item">
+        <div class="row1">
+          <div><b>${l.kind==='sell'?'عرض بيع':'طلب شراء'}</b> — ${l.gov}${l.village?' / '+l.village:''}
+            <div class="meta">${nf(l.qty)} طن · ${nf(l.price)} جنيه/طن · ${l.status==='open'?'مفتوح':'مقفول'}</div></div>
+          <button class="btn sm ghost" data-close="${l.id}" data-st="${l.status==='open'?'closed':'open'}">${l.status==='open'?'اقفل':'افتح'}</button>
+        </div>
+      </div>`).join("") : '<div class="empty">مفيش عروض ليك لسه. انشر من تبويب «انشر».</div>';
+    document.querySelectorAll("[data-close]").forEach(b=>b.onclick=async()=>{
+      try{ await api('/listings/'+b.dataset.close+'/status',{method:'POST',body:JSON.stringify({status:b.dataset.st})}); loadMy(); loadList(); }catch(e){ toast(e.message); }
+    });
+  }catch(e){ $("#myList").innerHTML = '<div class="empty">'+e.message+'</div>'; }
+}
+
+/* boot */
+initSession(); loadStats(); loadList();
+</script>
+</body>
+</html>
